@@ -21,33 +21,33 @@
       doubleJumpForce: 535,
       coyoteTime: 0.1,
       jumpBuffer: 0.11,
-      predatorBounce: 260,
       startingLives: 1,
       invulnerability: 1.5,
+      restartDelay: 1.1, // seconds before a new run after being caught or falling
       checkpointXs: [78, 880, 1710, 2540],
     },
     platforms: [
-      { x: 220, y: 380, width: 155, height: 15, type: "moving", axis: "x", min: 150, max: 230, speed: 78 },
-      { x: 432, y: 338, width: 155, height: 15, type: "moving", axis: "y", min: 322, max: 376, speed: 60 },
-      { x: 720, y: 380, width: 160, height: 15, type: "moving", axis: "y", min: 350, max: 398, speed: 64 },
+      { x: 235, y: 380, width: 125, height: 15, type: "moving", axis: "x", min: 165, max: 245, speed: 78 },
+      { x: 447, y: 338, width: 125, height: 15, type: "moving", axis: "y", min: 322, max: 376, speed: 60 },
+      { x: 737, y: 380, width: 125, height: 15, type: "moving", axis: "y", min: 350, max: 398, speed: 64 },
       { x: 970, y: 342, width: 176, height: 15, type: "crumbling" },
-      { x: 1215, y: 380, width: 165, height: 15, type: "moving", axis: "x", min: 1190, max: 1270, speed: 88 },
+      { x: 1235, y: 380, width: 125, height: 15, type: "moving", axis: "x", min: 1210, max: 1290, speed: 88 },
       { x: 1480, y: 330, width: 180, height: 15, type: "crumbling" },
-      { x: 1780, y: 382, width: 170, height: 15, type: "moving", axis: "y", min: 354, max: 400, speed: 72 },
-      { x: 2045, y: 340, width: 175, height: 15, type: "moving", axis: "x", min: 1990, max: 2130, speed: 84 },
-      { x: 2360, y: 380, width: 170, height: 15, type: "moving", axis: "x", min: 2345, max: 2430, speed: 82 },
+      { x: 1802, y: 382, width: 125, height: 15, type: "moving", axis: "y", min: 354, max: 400, speed: 72 },
+      { x: 2070, y: 340, width: 125, height: 15, type: "moving", axis: "x", min: 2015, max: 2155, speed: 84 },
+      { x: 2382, y: 380, width: 125, height: 15, type: "moving", axis: "x", min: 2367, max: 2452, speed: 82 },
       { x: 2640, y: 330, width: 180, height: 15, type: "crumbling" },
-      { x: 2950, y: 380, width: 190, height: 15, type: "moving", axis: "y", min: 352, max: 400, speed: 66 },
+      { x: 2982, y: 380, width: 125, height: 15, type: "moving", axis: "y", min: 352, max: 400, speed: 66 },
     ],
     // Endless mode: sections are generated ahead forever. Set enabled to false for the
     // original run, which ends with a win after eight shards.
     endless: {
       enabled: true,
       shardTimeBonus: 8,
-      slots: 11,
-      slotWidth: 300,
-      platformWidthMin: 140,
-      platformWidthMax: 180,
+      slots: 9,
+      slotWidth: 370,
+      platformWidthMin: 115,
+      platformWidthMax: 150,
       crumblingProbability: 0.3,
       horizontalProbability: 0.5,
       speedMin: 60,
@@ -63,13 +63,27 @@
       changeMax: 1.6,
       stallProbability: 0.18,
       reverseProbability: 0.45,
-      speedFactorMin: 0.6,
-      speedFactorMax: 1.9,
-      acceleration: 420,
+      speedFactorMin: 0.8,
+      speedFactorMax: 2.4,
+      acceleration: 700,
       dodgeProbability: 0.45,
       dodgeRange: 240,
-      dodgeSpeedFactor: 2.2,
+      dodgeSpeedFactor: 3,
       dodgeDuration: 0.45,
+    },
+    // Random trick when the player jumps onto a moving platform. The rest of the time it behaves.
+    trick: {
+      dodgeProbability: 0.25, // darts away just before the landing
+      slipProbability: 0.3, // shoots out from under the player just after landing
+      slipDelayMin: 0.08,
+      slipDelayMax: 0.35,
+      triggerHeight: 130,
+      speed: 680,
+      returnSpeed: 130,
+      distanceMin: 80,
+      distanceMax: 220,
+      holdDuration: 0.6,
+      neighborGap: 34,
     },
     shards: [
       { x: 282, y: 334, label: "RAG", color: "#c4f36a" },
@@ -90,7 +104,6 @@
       dashDuration: 1,
       recoveryDuration: 0.45,
       recoverySpeedFactor: 0.3,
-      stompTolerance: 5,
       intervalMin: 1.4,
       intervalMax: 4,
       initialLeftProbability: 0.5,
@@ -239,6 +252,9 @@
         ? [{ phase: "solid", timer: 0 }, { phase: "solid", timer: 0 }]
         : [];
       this.breakingHalf = -1;
+      this.trick = null;
+      this.trickRolled = false;
+      this.slipTimer = 0;
     }
 
     reset() {
@@ -259,7 +275,8 @@
     update(delta) {
       this.previousX = this.x;
       this.previousY = this.y;
-      if (this.data.type === "moving") this.updateMotion(delta);
+      if (this.trick) this.updateTrick(delta);
+      else if (this.data.type === "moving") this.updateMotion(delta);
 
       this.halves.forEach((half, index) => {
         if (half.phase === "solid") return;
@@ -303,6 +320,36 @@
         this.velocity = inward * Math.abs(this.velocity) * 0.5;
         this.targetVelocity = inward * Math.abs(this.targetVelocity);
       }
+    }
+
+    // Dart sideways, wait, then glide back. Riders are not carried during the dart.
+    startTrick(targetX) {
+      this.trick = { phase: "dart", homeX: this.x, targetX, timer: CONFIG.trick.holdDuration };
+      this.velocity = 0;
+    }
+
+    updateTrick(delta) {
+      const trick = this.trick;
+      if (trick.phase === "hold") {
+        trick.timer -= delta;
+        if (trick.timer <= 0) trick.phase = "return";
+        return;
+      }
+      const darting = trick.phase === "dart";
+      const distance = (darting ? trick.targetX : trick.homeX) - this.x;
+      const step = (darting ? CONFIG.trick.speed : CONFIG.trick.returnSpeed) * delta;
+      this.x += clamp(distance, -step, step);
+      if (Math.abs(distance) > step) return;
+      if (darting) trick.phase = "hold";
+      else this.trick = null;
+    }
+
+    // Everywhere this platform normally reaches.
+    reach() {
+      const { axis, min, max, width } = this.data;
+      return axis === "x"
+        ? { left: Math.min(min, this.x), right: Math.max(max, this.x) + width }
+        : { left: this.x, right: this.x + width };
     }
 
     // A nearby jump may startle the platform into darting the other way.
@@ -528,7 +575,6 @@
       this.direction = Math.random() < CONFIG.predator.initialLeftProbability ? -1 : 1;
       this.targetX = this.x;
       this.lift = 0;
-      this.previousLift = 0;
       this.hopVelocity = 0;
       this.dashSpeed = CONFIG.predator.dashSpeed;
       this.patrolSpeed = CONFIG.predator.patrolSpeed;
@@ -576,7 +622,6 @@
     }
 
     updateHop(delta) {
-      this.previousLift = this.lift;
       if (this.lift <= 0 && this.hopVelocity <= 0) return;
       this.hopVelocity -= CONFIG.predator.hopGravity * delta;
       this.lift += this.hopVelocity * delta;
@@ -1093,6 +1138,8 @@
     start() {
       if (!this.context) return;
       this.stopFrame();
+      clearTimeout(this.restartTimer);
+      this.restartTimer = 0;
       this.resetWorld();
       this.state = "playing";
       this.startButton.textContent = "Restart game";
@@ -1102,6 +1149,16 @@
       this.updateReadout();
       this.lastTimestamp = 0;
       this.frameId = requestAnimationFrame((time) => this.frame(time));
+    }
+
+    // Start over by itself after a hit, unless the visitor has moved on.
+    scheduleRestart() {
+      this.restartTimer = setTimeout(() => {
+        this.restartTimer = 0;
+        if (this.state !== "lost" || !this.visible || document.hidden) return;
+        if (!this.root.contains(document.activeElement)) return;
+        this.start();
+      }, CONFIG.player.restartDelay * 1000);
     }
 
     stopFrame() {
@@ -1139,7 +1196,7 @@
       this.message(won
         ? "Production unlocked — eight skills collected. Well shipped!"
         : CONFIG.endless.enabled
-          ? `System failed — ${this.distance()} m and ${this.score} shards. Retry to beat it.`
+          ? `System failed — ${this.distance()} m and ${this.score} shards.`
           : `System failed — ${this.score} of ${CONFIG.targetShards} shards. Try again.`);
       if (playSound) this.audio.play(won ? "win" : "hit");
       this.updateReadout();
@@ -1203,6 +1260,7 @@
       this.updatePlayer(delta);
       if (this.state !== "playing") return;
       this.updateSections();
+      this.updateTricks(delta);
       this.updateCheckpoint();
       this.collectShards();
       this.resolvePredatorHits();
@@ -1231,7 +1289,7 @@
       player.jumpBuffer = Math.max(0, player.jumpBuffer - delta);
       const support = player.support;
       if (player.grounded && support instanceof Platform) {
-        player.x += support.x - support.previousX;
+        if (support.trick?.phase !== "dart") player.x += support.x - support.previousX;
         player.y += support.y - support.previousY;
       }
 
@@ -1277,6 +1335,51 @@
       } else {
         this.resolvePlatformCollisions();
       }
+    }
+
+    // Each time the player drops toward a moving platform, roll once: dodge, slip, or behave.
+    updateTricks(delta) {
+      const config = CONFIG.trick;
+      const player = this.player;
+      this.platforms.forEach((platform, index) => {
+        if (platform.data.type !== "moving") return;
+        const riding = player.grounded && player.support === platform;
+        if (player.grounded && !riding) {
+          platform.trickRolled = false;
+          platform.slipTimer = 0;
+        }
+        if (riding && platform.slipTimer > 0) {
+          platform.slipTimer -= delta;
+          if (platform.slipTimer <= 0) this.startTrick(platform, index);
+        }
+        if (platform.trickRolled || platform.trick) return;
+        const gap = platform.y - (player.y + player.height);
+        const landing = !player.grounded && player.velocityY > 0 && gap >= 0 && gap < config.triggerHeight
+          && player.x + player.width > platform.x && player.x < platform.x + platform.data.width;
+        if (!landing) return;
+        platform.trickRolled = true;
+        const roll = Math.random();
+        if (roll < config.dodgeProbability) this.startTrick(platform, index);
+        else if (roll < config.dodgeProbability + config.slipProbability) {
+          platform.slipTimer = randomBetween(config.slipDelayMin, config.slipDelayMax);
+        }
+      });
+    }
+
+    // Pick a random side with room, staying clear of the neighbors so nobody gets squeezed.
+    startTrick(platform, index) {
+      const config = CONFIG.trick;
+      const before = this.platforms[index - 1];
+      const after = this.platforms[index + 1];
+      if (before?.trick || after?.trick) return;
+      const minX = before ? before.reach().right + config.neighborGap : config.neighborGap;
+      const maxX = (after ? after.reach().left - config.neighborGap : worldEnd()) - platform.data.width;
+      const rooms = [-(platform.x - minX), maxX - platform.x]
+        .filter((room, side) => (side ? room : -room) >= config.distanceMin);
+      if (!rooms.length) return;
+      const room = rooms[Math.floor(Math.random() * rooms.length)];
+      const distance = Math.min(Math.abs(room), config.distanceMax);
+      platform.startTrick(platform.x + Math.sign(room) * distance);
     }
 
     // Platforms are solid on every side: enter from above, bump the underside, stop at the edges.
@@ -1397,21 +1500,10 @@
         const enemyRight = predator.x + predator.width / 2;
         const enemyBottom = CONFIG.groundY - predator.lift;
         const enemyTop = enemyBottom - predator.height;
-        const previousTop = CONFIG.groundY - predator.previousLift - predator.height;
-        const previousBottom = player.previousY + player.height;
         const currentBottom = player.y + player.height;
         const overlapX = player.x + player.width > enemyLeft && player.x < enemyRight;
         const overlapY = currentBottom > enemyTop && player.y < enemyBottom;
         if (!overlapX || !overlapY) continue;
-        if (player.velocityY >= 0 && previousBottom <= previousTop + CONFIG.predator.stompTolerance) {
-          player.y = enemyTop - player.height;
-          player.velocityY = -CONFIG.player.predatorBounce;
-          player.grounded = false;
-          player.support = null;
-          player.jumpsUsed = 1;
-          this.resolvePlatformCollisions();
-          continue;
-        }
         this.damage("A predator caught you.");
         return;
       }
@@ -1442,6 +1534,7 @@
       this.updateReadout();
       if (this.lives <= 0) {
         this.finish(false, false);
+        this.scheduleRestart();
         return;
       }
       this.message(`${reason} Respawned at your checkpoint — temporary shield active.`);
@@ -1543,7 +1636,7 @@
       const title = this.state === "won"
         ? "PRODUCTION UNLOCKED"
         : this.state === "lost"
-          ? "SYSTEM FAILED — RETRY"
+          ? (this.lives <= 0 ? "SYSTEM FAILED" : "SYSTEM FAILED — RETRY")
           : this.state === "paused"
             ? "RUN PAUSED"
             : "NEURAL LEAP";
@@ -1551,7 +1644,7 @@
         ? "8 / 8 SKILL SHARDS SECURED"
         : this.state === "lost"
           ? CONFIG.endless.enabled
-            ? `DISTANCE ${this.distance()} M   ·   SHARDS ${this.score}   ·   CLICK RETRY`
+            ? `DISTANCE ${this.distance()} M   ·   SHARDS ${this.score}   ·   ${this.lives <= 0 ? "RESTARTING…" : "CLICK RETRY"}`
             : `SCORE ${String(this.score).padStart(2, "0")} / 08   ·   CLICK RETRY`
           : this.state === "paused"
             ? "CLICK RESUME OR PRESS ESC"
@@ -1619,6 +1712,7 @@
     }
 
     destroy() {
+      clearTimeout(this.restartTimer);
       this.stopFrame();
       this.observer?.disconnect();
       this.abortController.abort();
