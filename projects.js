@@ -1,6 +1,7 @@
 // Project pop-ups. Edit the PROJECTS list to change what each one shows.
 // `screen` is a home-screen concept drawn in HTML with sample data, not a real screenshot.
-// To show a real one instead, replace `screen` with `image` (see the temple project).
+// To show a real one instead, replace `screen` with `image` (see the temple
+// project) or `video` (see the food project).
 (() => {
   const repeat = (count, html) => Array.from({ length: count }, (_, i) => html(i)).join("");
 
@@ -124,16 +125,13 @@
       summary: "Browse restaurants, fill a cart, pay online and follow the order on a live map.",
       accent: "#79dce4",
       app: "Food Delivery",
-      screen: `
-        <div class="ui-split">
-          <div class="ui-stack"><span class="ui-input">Search restaurants…</span>
-            <div class="ui-panel ui-row"><span>🍛 Spice Kitchen</span><b>25 min</b></div>
-            <div class="ui-panel ui-row"><span>🍕 Pizza Corner</span><b>30 min</b></div>
-            <div class="ui-panel ui-row"><span>🥗 Green Bowl</span><b>20 min</b></div>
-            <span class="ui-btn">View cart · 2 items</span></div>
-          <div class="ui-map"><svg viewBox="0 0 200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H200M0 125H200M60 0V180M140 0V180" /><path class="route" d="M30 150L60 125H140V60L172 32" /></svg>
-            <span style="left:6%;bottom:5%">Restaurant</span><span style="right:6%;top:5%">You</span><span class="rider" style="left:65%;top:45%">🛵</span></div>
-        </div>`,
+      video: {
+        src: "assets/food-home.mp4",
+        poster: "assets/food-home.webp",
+        width: 1280,
+        height: 712,
+        label: "Whizz food delivery home page, with a changing background of dishes and a Browse Restaurants button",
+      },
       steps: ["Pick a restaurant", "Add food to the cart", "Pay with Razorpay", "Track the order on the map"],
       features: ["Restaurant browsing", "Cart and online ordering", "Razorpay payments", "Live location tracking"],
       tools: [["Python / Django", "Backend"], ["MySQL", "Database"], ["Leaflet", "Live map"], ["Razorpay", "Payments"], ["Bootstrap", "Interface"], ["JavaScript", "Interactions"], ["Git", "Version control"]],
@@ -168,6 +166,12 @@
 
   // A real screenshot (`image`) if the project has one, otherwise the drawn concept (`screen`).
   function figure(project) {
+    if (project.video) {
+      const { src, poster, width, height, label } = project.video;
+      const autoplay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay";
+      return `<div class="project-shot is-wide"><video src="${src}" poster="${poster}" width="${width}" height="${height}" aria-label="${label}" muted loop playsinline controls ${autoplay}></video></div>
+        <figcaption>Website recording</figcaption>`;
+    }
     if (project.image) {
       const { src, width, height, alt, wide } = project.image;
       return `<div class="project-shot${wide ? " is-wide" : ""}"><img src="${src}" width="${width}" height="${height}" alt="${alt}"></div>
@@ -251,6 +255,7 @@
   });
   // Browsers may force a dialog shut; keep the address in step.
   dialog.addEventListener("close", () => {
+    body.querySelector("video")?.pause();
     if (fromHash()) clearHash();
   });
   window.addEventListener("popstate", sync);

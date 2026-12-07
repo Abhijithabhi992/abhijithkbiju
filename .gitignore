@@ -3,3 +3,5 @@ assets/abhijith.jpg
 Thumbs.db
 .DS_Store
 .claude/
+# Original recording; the site uses assets/food-home.mp4
+assets/food_delivery_home video/
