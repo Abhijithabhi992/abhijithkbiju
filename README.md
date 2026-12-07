@@ -4,7 +4,7 @@ A lightweight, responsive portfolio built with plain HTML, CSS, and JavaScript. 
 
 ## Before publishing
 
-The portfolio is populated from Abhijith's resume. The five live AI/LLM projects claim refers to the current role listed there. Review dates, contact details, public project wording, and the resume copy in `assets/` before publishing. Replace the GitHub project links or add them to the project cards once available.
+The portfolio is populated from Abhijith's resume. The three AI/LLM projects are Proposal Generator, Temple LLM, and Solar Lead Assistant. Review dates, contact details, public project wording, and the resume copy in `assets/` before publishing. Replace the GitHub project links or add them to the project cards once available.
 
 The site uses `assets/abhijith-portrait.webp`, a smaller copy of `assets/abhijith-portrait.png`, which is a locally processed transparent-background cutout of the provided photo. `assets/Abhijith-K-Biju-CV.pdf` is the downloadable resume.
 

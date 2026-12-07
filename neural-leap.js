@@ -88,7 +88,7 @@
     shards: [
       { x: 282, y: 334, label: "RAG", color: "#c4f36a" },
       { x: 505, y: 294, label: "API", color: "#79dce4" },
-      { x: 797, y: 336, label: "DAS", color: "#b2a1ff" },
+      { x: 797, y: 336, label: "SQL", color: "#b2a1ff" },
       { x: 1058, y: 298, label: "LLM", color: "#c4f36a" },
       { x: 1297, y: 336, label: "APP", color: "#79dce4" },
       { x: 1566, y: 286, label: "AI", color: "#b2a1ff" },
