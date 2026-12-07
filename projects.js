@@ -146,11 +146,14 @@
       summary: "Connects students with tutors for personalised learning, with scheduling and course tracking.",
       accent: "#b2a1ff",
       app: "Online Private Tutor",
-      screen: `
-        <div class="ui-center"><b class="ui-title">Find your tutor</b><span class="ui-input">Subject or tutor name…</span></div>
-        <div class="ui-tiles">${["Maths", "Physics", "English"].map((subject) => `<div class="ui-panel ui-tutor"><i>${subject[0]}</i><b>${subject}</b><small>Sample tutor</small><span class="ui-btn">Book</span></div>`).join("")}</div>
-        <div class="ui-panel ui-row"><span>Next class · Maths</span><b>Today, 5:00 PM</b></div>`,
-      steps: ["A student signs in", "Finds a tutor", "Schedules a class", "Tracks the course"],
+      image: {
+        src: "assets/tutor-site.webp",
+        width: 1400,
+        height: 782,
+        wide: true,
+        alt: "TimeTutor home page with links for student registration and login",
+      },
+      steps: ["A student registers and logs in", "Finds a tutor", "Schedules a class", "Tracks the course"],
       features: ["Connects students and tutors", "Scheduling and course tracking", "Secure authentication", "Responsive interface"],
       tools: [["Python / Django", "Backend"], ["SQL", "Data models"], ["HTML / CSS", "Interface"], ["JavaScript", "Interactions"]],
       fact: "Django was built at a newspaper in Kansas and named after the jazz guitarist Django Reinhardt.",
@@ -166,9 +169,9 @@
   // A real screenshot (`image`) if the project has one, otherwise the drawn concept (`screen`).
   function figure(project) {
     if (project.image) {
-      const { src, width, height, alt } = project.image;
-      return `<div class="project-shot"><img src="${src}" width="${width}" height="${height}" alt="${alt}"></div>
-        <figcaption>App screenshot</figcaption>`;
+      const { src, width, height, alt, wide } = project.image;
+      return `<div class="project-shot${wide ? " is-wide" : ""}"><img src="${src}" width="${width}" height="${height}" alt="${alt}"></div>
+        <figcaption>${wide ? "Website" : "App"} screenshot</figcaption>`;
     }
     return `<div class="ui" role="img" aria-label="Home screen concept for ${project.title}">
           <div class="ui-bar"><i></i><i></i><i></i><span>${project.app}</span></div>
