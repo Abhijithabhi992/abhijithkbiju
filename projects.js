@@ -1,5 +1,6 @@
 // Project pop-ups. Edit the PROJECTS list to change what each one shows.
 // `screen` is a home-screen concept drawn in HTML with sample data, not a real screenshot.
+// To show a real one instead, replace `screen` with `image` (see the temple project).
 (() => {
   const repeat = (count, html) => Array.from({ length: count }, (_, i) => html(i)).join("");
 
@@ -62,19 +63,18 @@
       title: "Temple LLM",
       kicker: "RAG Assistant",
       status: "In development",
-      summary: "A temple-focused assistant that answers questions on history, rituals, timings and FAQs, grounded in curated temple content.",
+      summary: "A mobile assistant for temples. Ask for an offering in everyday language and it prepares the booking; it’s also being built to answer questions from curated temple content.",
       accent: "#ff9f6b",
       app: "Temple Assistant",
-      screen: `
-        <div class="ui-center"><b class="ui-title">Ask about a temple</b>
-          <div class="ui-chips"><span>History</span><span>Rituals</span><span>Timings</span><span>FAQs</span></div></div>
-        <div class="ui-panel ui-chat">
-          <p class="me">When does the temple open in the morning?</p>
-          <p>The temple opens at 5:00 AM on regular days. <span class="ui-source">Source: Timings guide</span></p>
-          <span class="ui-input">Type your question…</span></div>`,
-      steps: ["A visitor asks a question", "Search finds matching temple content", "The LLM reads that content", "The answer stays grounded in it"],
-      features: ["Covers history and rituals", "Answers timings and FAQs", "Uses curated temple content", "RAG keeps answers grounded"],
-      tools: [["RAG", "Finds the right content"], ["LLM", "Writes the answer"]],
+      image: {
+        src: "assets/temple-app.webp",
+        width: 466,
+        height: 1037,
+        alt: "Temple app chat screen: a typed request for a Ganapathy Homam becomes a booking for ₹375, ready to confirm",
+      },
+      steps: ["Type the request, or hold the mic to speak", "The assistant picks out the name, star, offering and date", "It shows the amount to collect", "Check the details and confirm"],
+      features: ["Chat and voice input", "Understands Malayalam typed in English letters", "Books vazhipadu (temple offerings)", "Receipts inside the app", "Answers on history, rituals, timings and FAQs"],
+      tools: [["LLM", "Understands requests"], ["RAG", "Grounds answers in temple content"]],
       fact: "The name “RAG” comes from a 2020 research paper. It works like an open-book exam: look it up first, then answer.",
     },
     {
@@ -163,6 +163,20 @@
   const PREFIX = "#project-";
   const fromHash = () => PROJECTS.find((project) => PREFIX + project.id === location.hash);
 
+  // A real screenshot (`image`) if the project has one, otherwise the drawn concept (`screen`).
+  function figure(project) {
+    if (project.image) {
+      const { src, width, height, alt } = project.image;
+      return `<div class="project-shot"><img src="${src}" width="${width}" height="${height}" alt="${alt}"></div>
+        <figcaption>App screenshot</figcaption>`;
+    }
+    return `<div class="ui" role="img" aria-label="Home screen concept for ${project.title}">
+          <div class="ui-bar"><i></i><i></i><i></i><span>${project.app}</span></div>
+          <div class="ui-body">${project.screen}</div>
+        </div>
+        <figcaption>Home screen concept with sample data</figcaption>`;
+  }
+
   function render(project) {
     const index = PROJECTS.indexOf(project);
     const next = PROJECTS[(index + 1) % PROJECTS.length];
@@ -174,11 +188,7 @@
       <h2 id="project-title">${project.title}${project.status ? ` <span class="project-status">${project.status}</span>` : ""}</h2>
       <p class="project-summary">${project.summary}</p>
       <figure class="project-figure">
-        <div class="ui" role="img" aria-label="Home screen concept for ${project.title}">
-          <div class="ui-bar"><i></i><i></i><i></i><span>${project.app}</span></div>
-          <div class="ui-body">${project.screen}</div>
-        </div>
-        <figcaption>Home screen concept with sample data</figcaption>
+        ${figure(project)}
       </figure>
       <div class="project-grid">
         <section><h3>How it works</h3><ol class="project-steps">${list(project.steps)}</ol></section>
