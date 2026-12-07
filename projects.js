@@ -3,33 +3,24 @@
 // To show a real one instead, replace `screen` with `image` (see the temple
 // project) or `video` (see the food project).
 (() => {
-  const repeat = (count, html) => Array.from({ length: count }, (_, i) => html(i)).join("");
-
   const PROJECTS = [
     {
       id: "proposal",
       title: "Automated Proposal Generator",
       kicker: "AI × Productivity",
-      summary: "Turns a meeting recording into a structured client proposal, cutting down the manual writing.",
+      summary: "Meet Transcriber listens to a client meeting, writes the transcript and turns it into a structured proposal.",
       accent: "#c4f36a",
       app: "Proposal Generator",
-      screen: `
-        <div class="ui-split">
-          <div class="ui-stack">
-            <div class="ui-panel"><small>Meeting recording</small><b>client-call.mp3</b>
-              <div class="ui-wave">${repeat(34, (i) => `<i style="height:${20 + ((i * 37) % 80)}%"></i>`)}</div></div>
-            <div class="ui-panel"><small>Transcript</small>
-              <p><b>Client</b> We need online booking before the next season.</p>
-              <p><b>You</b> We can start with web, then add mobile.</p></div>
-            <span class="ui-btn">Generate proposal</span>
-          </div>
-          <div class="ui-paper"><small>Draft proposal</small><b>Online Booking Platform</b>
-            <em>1. Objective</em><u></u><u style="width:80%"></u>
-            <em>2. Scope of work</em><u></u><u style="width:92%"></u><u style="width:64%"></u>
-            <em>3. Timeline</em><u style="width:74%"></u></div>
-        </div>`,
-      steps: ["Add the meeting audio", "Sarvam AI turns speech into text", "An LLM reads the transcript", "A structured proposal comes out"],
-      features: ["Works straight from a meeting recording", "Speech-to-text transcription", "Proposals with a clear structure", "Less manual effort after each meeting"],
+      image: {
+        src: "assets/proposal-app.webp",
+        width: 1400,
+        height: 729,
+        wide: true,
+        caption: "Meet Transcriber app",
+        alt: "Meet Transcriber new meeting screen with client name, meeting controls, live transcription, and meeting insights",
+      },
+      steps: ["Enter the client name and start the meeting", "Sarvam AI turns speech into text", "An LLM reads the transcript", "A structured proposal comes out"],
+      features: ["Captures microphone and system audio", "Google Meet support", "Live transcription", "Key topics and client requirements", "Meeting history, proposals and clients"],
       tools: [["Python", "Connects the steps"], ["Sarvam AI", "Speech-to-text"], ["LLM", "Writes the proposal"]],
       fact: "Sarvam AI is an Indian company that builds speech and language models for Indian languages.",
     },
@@ -169,9 +160,9 @@
         <figcaption>Website recording</figcaption>`;
     }
     if (project.image) {
-      const { src, width, height, alt, wide } = project.image;
+      const { src, width, height, alt, wide, caption } = project.image;
       return `<div class="project-shot${wide ? " is-wide" : ""}"><img src="${src}" width="${width}" height="${height}" alt="${alt}"></div>
-        <figcaption>${wide ? "Website" : "App"} screenshot</figcaption>`;
+        <figcaption>${caption || (wide ? "Website" : "App")} screenshot</figcaption>`;
     }
     return `<div class="ui" role="img" aria-label="Home screen concept for ${project.title}">
           <div class="ui-bar"><i></i><i></i><i></i><span>${project.app}</span></div>
