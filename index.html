@@ -16,9 +16,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="neural-leap.js" defer></script>
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="neural-leap.js?v=2" defer></script>
+    <script src="script.js?v=2" defer></script>
+    <script src="projects.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -151,6 +152,20 @@
             <span class="timeline-status">2025</span>
           </article>
         </div>
+        <div class="education">
+          <div>
+            <h3>EDUCATION</h3>
+            <p><strong>Bachelor of Computer Applications</strong><br>Mahatma Gandhi University, 2022 – 2025</p>
+          </div>
+          <div>
+            <h3>CERTIFICATIONS</h3>
+            <ul>
+              <li>Python Django Programme (Luminar Technolab)</li>
+              <li>Cyber Security (Corizo)</li>
+              <li>IoT &amp; Robotics (Corizo)</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section class="focus section-shell section-space" id="focus">
@@ -204,22 +219,34 @@
         <div class="work-list">
           <article class="work-item">
             <div class="work-visual visual-llm"><div class="visual-frame"><span class="visual-overline">LANGUAGE / 001</span><div class="visual-letters">LL<span>M</span></div><div class="visual-wave"></div><span class="visual-corner">✳</span></div></div>
-            <div class="work-info"><div class="work-kicker">01 — AI × PRODUCTIVITY</div><h3>Automated Proposal Generator</h3><p>Turns meeting recordings into structured client proposals: transcribe with Sarvam AI, then pass the transcript to an LLM to cut manual proposal work.</p><div class="work-tags"><span>Python</span><span>Sarvam AI</span><span>LLM</span><span>Speech-to-text</span></div></div>
+            <div class="work-info"><div class="work-kicker">01 — AI × PRODUCTIVITY</div><h3>Automated Proposal Generator</h3><p>Turns meeting recordings into structured client proposals: transcribe with Sarvam AI, then pass the transcript to an LLM to cut manual proposal work.</p><div class="work-tags"><span>Python</span><span>Sarvam AI</span><span>LLM</span><span>Speech-to-text</span></div><button class="work-open" type="button" data-project="proposal" aria-label="Open project: Automated Proposal Generator">Open project <span aria-hidden="true">↗</span></button></div>
           </article>
           <article class="work-item">
             <div class="work-visual visual-mobile"><div class="phone-mock"><div class="phone-speaker"></div><span class="phone-greeting">Solar leads,<br><b>in good hands.</b></span><div class="phone-widget"><span>LEAD ASSISTANT</span><b>Ask. Qualify.<br>Connect<span>.</span></b></div><div class="phone-tabs"><i></i><i></i><i></i></div></div><span class="visual-dot dot-a"></span><span class="visual-dot dot-b"></span></div>
-            <div class="work-info"><div class="work-kicker">02 — CONVERSATIONAL AI</div><h3>Solar Lead Assistant</h3><p>An LLM-powered assistant for solar businesses that answers prospect questions and captures lead details for the sales team.</p><div class="work-tags"><span>LLM</span><span>Lead qualification</span><span>Solar</span></div></div>
+            <div class="work-info"><div class="work-kicker">02 — CONVERSATIONAL AI</div><h3>Solar Lead Assistant</h3><p>An LLM-powered assistant for solar businesses that answers prospect questions and captures lead details for the sales team.</p><div class="work-tags"><span>LLM</span><span>Lead qualification</span><span>Solar</span></div><button class="work-open" type="button" data-project="solar" aria-label="Open project: Solar Lead Assistant">Open project <span aria-hidden="true">↗</span></button></div>
           </article>
           <article class="work-item">
-            <div class="work-visual visual-systems"><div class="system-nodes"><span class="system-node center-node">AI</span><span class="system-node">API</span><span class="system-node">DATA</span><span class="system-node">APP</span><i class="system-link link-one"></i><i class="system-link link-two"></i><i class="system-link link-three"></i></div><span class="visual-overline">CONNECTED / 003</span></div>
-            <div class="work-info"><div class="work-kicker">03 — FULL-STACK PLATFORM</div><h3>Cineflix streaming platform</h3><p>A subscription-based movie streaming platform with Razorpay subscription payments and Twilio OTP user verification.</p><div class="work-tags"><span>Django</span><span>MySQL</span><span>Razorpay</span><span>Twilio</span></div></div>
+            <div class="work-visual visual-llm"><div class="visual-frame"><span class="visual-overline">KNOWLEDGE / 003</span><div class="visual-letters">RA<span>G</span></div><div class="visual-wave"></div><span class="visual-corner">✳</span></div></div>
+            <div class="work-info"><div class="work-kicker">03 — RAG ASSISTANT</div><h3>Temple LLM</h3><p>A temple-focused assistant, currently in development, that answers questions on history, rituals, and timings using curated content.</p><div class="work-tags"><span>LLM</span><span>RAG</span></div><button class="work-open" type="button" data-project="temple" aria-label="Open project: Temple LLM">Open project <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-item">
+            <div class="work-visual visual-llm"><div class="visual-frame"><span class="visual-overline">RECORDS / 004</span><div class="visual-letters">OP<span>S</span></div><div class="visual-wave"></div><span class="visual-corner">✳</span></div></div>
+            <div class="work-info"><div class="work-kicker">04 — CLIENT PLATFORM</div><h3>Church Management System</h3><p>Financial records, bills, receipts, family details, and reports in one system. Completed at Druv 360.</p><div class="work-tags"><span>React</span><span>Django</span><span>PostgreSQL</span></div><button class="work-open" type="button" data-project="church" aria-label="Open project: Church Management System">Open project <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-item">
+            <div class="work-visual visual-systems"><div class="system-nodes"><span class="system-node center-node">AI</span><span class="system-node">API</span><span class="system-node">DATA</span><span class="system-node">APP</span><i class="system-link link-one"></i><i class="system-link link-two"></i><i class="system-link link-three"></i></div><span class="visual-overline">CONNECTED / 005</span></div>
+            <div class="work-info"><div class="work-kicker">05 — FULL-STACK PLATFORM</div><h3>Cineflix streaming platform</h3><p>A subscription-based movie streaming platform with Razorpay subscription payments and Twilio OTP user verification.</p><div class="work-tags"><span>Django</span><span>MySQL</span><span>Razorpay</span><span>Twilio</span></div><button class="work-open" type="button" data-project="cineflix" aria-label="Open project: Cineflix streaming platform">Open project <span aria-hidden="true">↗</span></button></div>
           </article>
           <article class="work-item">
             <div class="work-visual visual-mobile"><div class="delivery-map"><span class="map-route"></span><span class="map-pin pin-start">PICKUP</span><span class="map-pin pin-end">YOU</span><span class="map-live"><i></i> LIVE</span></div></div>
-            <div class="work-info"><div class="work-kicker">04 — COMMERCE × LIVE TRACKING</div><h3>Food delivery with live tracking</h3><p>A full-stack food delivery experience with restaurant browsing, cart and checkout, online payments, and live order location tracking.</p><div class="work-tags"><span>Django</span><span>JavaScript</span><span>MySQL</span><span>Razorpay</span></div></div>
+            <div class="work-info"><div class="work-kicker">06 — COMMERCE × LIVE TRACKING</div><h3>Food delivery with live tracking</h3><p>A full-stack food delivery experience with restaurant browsing, cart and checkout, online payments, and live order location tracking.</p><div class="work-tags"><span>Django</span><span>JavaScript</span><span>MySQL</span><span>Razorpay</span></div><button class="work-open" type="button" data-project="food" aria-label="Open project: Food delivery with live tracking">Open project <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="work-item">
+            <div class="work-visual visual-llm"><div class="visual-frame"><span class="visual-overline">LEARNING / 007</span><div class="visual-letters">1:<span>1</span></div><div class="visual-wave"></div><span class="visual-corner">✳</span></div></div>
+            <div class="work-info"><div class="work-kicker">07 — LEARNING PLATFORM</div><h3>Online Private Tutor</h3><p>Connects students with tutors for personalised learning, with scheduling, course tracking, and secure sign-in.</p><div class="work-tags"><span>Django</span><span>SQL</span><span>JavaScript</span></div><button class="work-open" type="button" data-project="tutor" aria-label="Open project: Online Private Tutor">Open project <span aria-hidden="true">↗</span></button></div>
           </article>
         </div>
-        <div class="work-note"><span class="note-mark">↳</span> Project descriptions are from my resume; ask me for implementation details and walkthroughs.</div>
+        <div class="work-note"><span class="note-mark">↳</span> Open any project to see its home screen, tools, and how it works.</div>
       </section>
 
       <section class="game-section section-shell section-space" id="game">
@@ -291,5 +318,13 @@
         </div>
       </section>
     </main>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
+      <div class="project-head">
+        <span class="project-kicker"></span>
+        <button class="project-close" type="button" aria-label="Close project">×</button>
+      </div>
+      <div class="project-body"></div>
+    </dialog>
   </body>
 </html>

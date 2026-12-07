@@ -8,6 +8,10 @@ The portfolio is populated from Abhijith's resume. The five live AI/LLM projects
 
 The site uses `assets/abhijith-portrait.webp`, a smaller copy of `assets/abhijith-portrait.png`, which is a locally processed transparent-background cutout of the provided photo. `assets/Abhijith-K-Biju-CV.pdf` is the downloadable resume.
 
+## Project pop-ups
+
+Each project card opens a pop-up defined in the `PROJECTS` list in `projects.js`. Its home screen is a concept drawn in HTML with sample data. Each has a shareable link, such as `#project-solar`. After editing a CSS or JS file, raise its `?v=` number in `index.html` so visitors get the new version.
+
 ## Preview locally
 
 From the portfolio folder, run `python -m http.server 8000` and open `http://localhost:8000/`. If port 8000 is already in use, start it with `python -m http.server 8001` and open `http://localhost:8001/`.
