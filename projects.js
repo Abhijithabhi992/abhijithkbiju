@@ -25,32 +25,6 @@
       fact: "Sarvam AI is an Indian company that builds speech and language models for Indian languages.",
     },
     {
-      id: "solar",
-      title: "Solar Lead Assistant",
-      kicker: "Conversational AI",
-      summary: "An LLM assistant for solar businesses that talks to prospects, answers their questions and captures lead details for the sales team.",
-      accent: "#ffc857",
-      app: "Solar Lead Assistant",
-      screen: `
-        <div class="ui-split">
-          <div class="ui-panel ui-chat"><small>Chat</small>
-            <p class="me">How much roof space do I need for 3 kW?</p>
-            <p>Roughly 300 sq ft of shade-free roof. Is this for a home or a business?</p>
-            <p class="me">Home, in Kollam.</p>
-            <p>Great! Can I take your name so our team can call you?</p>
-            <span class="ui-input">Ask about solar…</span></div>
-          <div class="ui-stack">
-            <div class="ui-panel"><small>New lead</small><b>Sample Customer</b>
-              <dl><dt>Type</dt><dd>Home</dd><dt>Location</dt><dd>Kollam</dd><dt>System</dt><dd>3 kW</dd></dl></div>
-            <span class="ui-btn">Send to sales</span>
-          </div>
-        </div>`,
-      steps: ["A prospect asks a question", "The LLM answers it", "The chat collects lead details", "The sales team follows up"],
-      features: ["Answers solar questions in chat", "Engages prospects in conversation", "Captures lead details", "Hands leads to the sales team"],
-      tools: [["LLM", "Runs the conversation"]],
-      fact: "Solar panels make less power as they get hotter, so the hottest day isn’t always the best one.",
-    },
-    {
       id: "temple",
       title: "Temple LLM",
       kicker: "RAG Assistant",
@@ -90,22 +64,6 @@
       fact: "PostgreSQL grew out of a project started at UC Berkeley in 1986, so it’s older than the web.",
     },
     {
-      id: "cineflix",
-      title: "Cineflix",
-      kicker: "Streaming Platform",
-      summary: "A subscription movie streaming platform with online payments and OTP verification.",
-      accent: "#ff7587",
-      app: "Cineflix",
-      screen: `
-        <div class="ui-hero"><small>Featured</small><b class="ui-title">Midnight Monsoon</b><p>Sample film · Drama</p><span class="ui-btn">▶ Play</span></div>
-        <small>Trending now</small>
-        <div class="ui-posters">${["Red Tide", "Orbit", "The Ferry", "Paper Sky", "Night Bus"].map((name, i) => `<div style="--h:${i * 67 + 340}"><span>${name}</span></div>`).join("")}</div>`,
-      steps: ["Sign up", "Verify with a Twilio OTP", "Subscribe through Razorpay", "Start watching"],
-      features: ["Subscription-based streaming", "Razorpay payments", "OTP user verification", "Bootstrap interface"],
-      tools: [["Python / Django", "Backend"], ["MySQL", "Database"], ["Razorpay", "Payments"], ["Twilio", "OTP verification"], ["Bootstrap", "Interface"], ["JavaScript", "Interactions"]],
-      fact: "Razorpay counts money in paise, so ₹199 is sent as 19900. Forgetting that is a classic bug.",
-    },
-    {
       id: "food",
       title: "Food Delivery with Live Tracking",
       kicker: "Commerce × Maps",
@@ -142,6 +100,48 @@
       features: ["Connects students and tutors", "Scheduling and course tracking", "Secure authentication", "Responsive interface"],
       tools: [["Python / Django", "Backend"], ["SQL", "Data models"], ["HTML / CSS", "Interface"], ["JavaScript", "Interactions"]],
       fact: "Django was built at a newspaper in Kansas and named after the jazz guitarist Django Reinhardt.",
+    },
+    {
+      id: "solar",
+      title: "Solar Lead Assistant",
+      kicker: "Conversational AI",
+      summary: "An LLM assistant for solar businesses that talks to prospects, answers their questions and captures lead details for the sales team.",
+      accent: "#ffc857",
+      app: "Solar Lead Assistant",
+      screen: `
+        <div class="ui-split">
+          <div class="ui-panel ui-chat"><small>Chat</small>
+            <p class="me">How much roof space do I need for 3 kW?</p>
+            <p>Roughly 300 sq ft of shade-free roof. Is this for a home or a business?</p>
+            <p class="me">Home, in Kollam.</p>
+            <p>Great! Can I take your name so our team can call you?</p>
+            <span class="ui-input">Ask about solar…</span></div>
+          <div class="ui-stack">
+            <div class="ui-panel"><small>New lead</small><b>Sample Customer</b>
+              <dl><dt>Type</dt><dd>Home</dd><dt>Location</dt><dd>Kollam</dd><dt>System</dt><dd>3 kW</dd></dl></div>
+            <span class="ui-btn">Send to sales</span>
+          </div>
+        </div>`,
+      steps: ["A prospect asks a question", "The LLM answers it", "The chat collects lead details", "The sales team follows up"],
+      features: ["Answers solar questions in chat", "Engages prospects in conversation", "Captures lead details", "Hands leads to the sales team"],
+      tools: [["LLM", "Runs the conversation"]],
+      fact: "Solar panels make less power as they get hotter, so the hottest day isn’t always the best one.",
+    },
+    {
+      id: "cineflix",
+      title: "Cineflix",
+      kicker: "Streaming Platform",
+      summary: "A subscription movie streaming platform with online payments and OTP verification.",
+      accent: "#ff7587",
+      app: "Cineflix",
+      screen: `
+        <div class="ui-hero"><small>Featured</small><b class="ui-title">Midnight Monsoon</b><p>Sample film · Drama</p><span class="ui-btn">▶ Play</span></div>
+        <small>Trending now</small>
+        <div class="ui-posters">${["Red Tide", "Orbit", "The Ferry", "Paper Sky", "Night Bus"].map((name, i) => `<div style="--h:${i * 67 + 340}"><span>${name}</span></div>`).join("")}</div>`,
+      steps: ["Sign up", "Verify with a Twilio OTP", "Subscribe through Razorpay", "Start watching"],
+      features: ["Subscription-based streaming", "Razorpay payments", "OTP user verification", "Bootstrap interface"],
+      tools: [["Python / Django", "Backend"], ["MySQL", "Database"], ["Razorpay", "Payments"], ["Twilio", "OTP verification"], ["Bootstrap", "Interface"], ["JavaScript", "Interactions"]],
+      fact: "Razorpay counts money in paise, so ₹199 is sent as 19900. Forgetting that is a classic bug.",
     },
   ];
 
