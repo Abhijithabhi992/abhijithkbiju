@@ -86,19 +86,15 @@
       summary: "One system for a church’s financial records, bills, receipts, family details and reports.",
       accent: "#8fb8ff",
       app: "Church Management",
-      screen: `
-        <div class="ui-side">
-          <div class="ui-menu"><b>Dashboard</b><span>Families</span><span>Receipts</span><span>Bills</span></div>
-          <div class="ui-stack">
-            <div class="ui-tiles"><div class="ui-panel"><small>Families</small><b>248</b></div><div class="ui-panel"><small>Receipts</small><b>₹84,500</b></div><div class="ui-panel"><small>Bills</small><b>₹31,200</b></div></div>
-            <div class="ui-panel"><small>Recent receipts</small>
-              <div class="ui-row"><span>R-104 · Family A</span><b>₹2,000</b></div>
-              <div class="ui-row"><span>R-103 · Family B</span><b>₹1,500</b></div>
-              <div class="ui-row"><span>R-102 · Family C</span><b>₹500</b></div></div>
-          </div>
-        </div>`,
+      image: {
+        src: "assets/church-dashboard.webp",
+        width: 1400,
+        height: 733,
+        wide: true,
+        alt: "Church management dashboard showing income, expenses, net balance, pending bills, and cash and bank balances",
+      },
       steps: ["Staff use the React screens", "Django handles the logic", "PostgreSQL stores the records", "Reports bring it together"],
-      features: ["Financial records and bills", "Receipts", "Family details", "Reports"],
+      features: ["Dashboard of income, expenses and balances", "Bills and receipts", "Family details and dues", "Cash, bank and journal records", "Reports"],
       tools: [["React.js", "Frontend"], ["Python / Django", "Backend"], ["PostgreSQL", "Database"]],
       fact: "PostgreSQL grew out of a project started at UC Berkeley in 1986, so it’s older than the web.",
     },
